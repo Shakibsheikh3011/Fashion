@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus 360 — Smart Education Tool (SIH)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html{
+        scroll-behavior: smooth;
+    }
+    section {
+      scroll-margin-top: 70px; /* nav height adjust */
+      min-height: 100vh; /* full screen slide */
+      display: flex;
+      align-items: center;
+    }
+    #home {
+      background-image: url("https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg");
+      background-size: cover;         /* full cover */
+      background-position: center;    /* center focus */
+      background-repeat: no-repeat;   /* no repeat */
+      min-height: 100vh;              /* full screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;                   /* white text for contrast */
+      position: relative;
+    }
+
+    /* Optional dark overlay for readability */
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Content layer above overlay */
+    #home .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+       @keyframes dropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#home .content {
+  animation: dropDown 1s ease-out forwards;
+}
+ @keyframes dropDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropDown {
+  animation: dropDown 1s ease-out forwards;
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 10s ease infinite;
+}
+
+/* Team Card Style */
+.team-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Pop-up Effect */
+.team-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow fixed top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo + Site name -->
+        <a href="#home" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shadow">
+            <img src="C:\Users\praja\OneDrive\Documents\compus connect.png" alt="Campus 360 Logo" height="100%" width="100%">
+          </div>
+          <div>
+            <div class="font-semibold text-lg leading-4">Campus 360</div>
+          </div>
+        </a>
+
+        <!-- nav links -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:text-indigo-600">Home</a>
+          <a href="#about" class="hover:text-indigo-600">About</a>
+          <a href="#services" class="hover:text-indigo-600">Services</a>
+          <a href="#feedback" class="hover:text-indigo-600">Feedback</a>
+          <a href="#team" class="hover:text-indigo-600">Contact</a>
+          </nav>
+
+        <!-- Login / Signup -->
+        <div class="hidden md:flex items-center gap-3">
+          <button class="px-4 py-2 rounded-md border border-indigo-600 text-indigo-600 hover:bg-indigo-50">Login</button>
+          <button class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Sign Up</button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden ml-2">
+          <button id="mobileToggle" class="p-2 rounded-md hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden px-4 pb-4">
+      <a href="#home" class="block py-2">Home</a>
+      <a href="#about" class="block py-2">About</a>
+      <a href="#services" class="block py-2">Services</a>
+      <a href="#feedback" class="block py-2">Feedback</a>
+      <a href="#team" class="hover:text-indigo-600">Contact</a>
+
+      <div class="mt-2 flex gap-2">
+        <button class="flex-1 px-3 py-2 rounded-md border border-indigo-600 text-indigo-600">Login</button>
+        <button class="flex-1 px-3 py-2 rounded-md bg-indigo-600 text-white">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  
+  <section id="home">
+    <div class="content max-w-3xl mx-auto px-6 animate-dropDown">
+  <h1 class="text-5xl font-extrabold leading-tight">Welcome to Campus 360</h1>
+  <p class="mt-4 text-lg max-w-2xl mx-auto">
+    Empowering students, parents, and faculty with <b>smart tools</b> for attendance tracking, digital learning, secure record keeping, and interactive education. A single platform to make learning efficient, transparent, and engaging.
+  </p>
+  <div class="mt-6 flex justify-center gap-3">
+    <a href="#about" class="px-5 py-3 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Learn More</a>
+    <a href="#services" class="px-5 py-3 rounded-md border border-slate-300 hover:bg-slate-100 bg-white/20">Explore Services</a>
+  </div>
+</div>
+
+  </section>
+
+
+ <!-- ABOUT -->
+<section id="about" class="relative text-white">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg" 
+         alt="Classroom teaching" 
+         class="w-full h-full object-cover">
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-5xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold">About Campus 360</h2>
+    <p class="mt-6 text-lg leading-relaxed">
+      <b>Campus 360</b> is a next-generation <b>Smart Education Platform</b> built to transform the way institutions manage academics and students interact with learning.  
+      From real-time <b>attendance monitoring</b> and <b>parent alerts</b> to a secure <b>DigiLocker</b> for marksheets and MST results,  
+      Campus 360 ensures transparency, accountability, and easy access.  
+      Students can submit applications digitally, faculty can manage syllabi, and learners can engage in fun, interactive <b>quiz & gaming tools</b> inspired by platforms like W3Schools.  
+      A built-in <b>AI Chatbot</b> answers queries instantly, making learning more personalized and engaging.
+    </p>
+  </div>
+</section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="relative text-white py-20">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/256455/pexels-photo-256455.jpeg"
+         alt="Woman reading book"
+         class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div> <!-- Dark overlay -->
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-center mb-12">Our Smart Services</h2>
+
+    <!-- Grid Layout -->
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Attendance Monitoring -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-indigo-200 text-5xl mb-4">📊</div>
+        <h3 class="text-2xl font-bold">Attendance Monitoring</h3>
+        <p class="mt-3 leading-relaxed">
+          Automatic attendance tracking system. If a student's attendance drops below 60%, parents and the registered mobile number receive instant SMS alerts.
+        </p>
+      </div>
+
+      <!-- Hackathon Management System -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-sky-200 text-5xl mb-4">🚀</div>
+        <h3 class="text-2xl font-bold">Hackathon Management System</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized hackathon portal where new hackathon announcements auto-update. Shortlisted team details appear on the dashboard, and college authorities receive real-time notifications.
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li>✔ Auto-publish hackathon updates</li>
+          <li>✔ Direct registration via Google Form</li>
+          <li>✔ Showcase shortlisted teams</li>
+          <li>✔ Notify college authorities instantly</li>
+        </ul>
+      </div>
+
+      <!-- DigiLocker for Students -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-green-200 text-5xl mb-4">📂</div>
+        <h3 class="text-2xl font-bold">Student DigiLocker</h3>
+        <p class="mt-3 leading-relaxed">
+          A secure locker where students can view MST numbers, semester marksheets, and faculties can upload university syllabi for all semesters.
+        </p>
+      </div>
+
+      <!-- Application & Medical Issues -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-rose-200 text-5xl mb-4">📩</div>
+        <h3 class="text-2xl font-bold">Application & Medical Issues</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can submit applications or medical leave requests directly to their class in-charge. Faculty can accept or decline requests in real-time.
+        </p>
+      </div>
+
+      <!-- Quiz & Gamified Learning -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-yellow-200 text-5xl mb-4">🎮</div>
+        <h3 class="text-2xl font-bold">Quiz & Gamified Learning</h3>
+        <p class="mt-3 leading-relaxed">
+          An engaging learning platform where students can practice interactive quizzes, unlock levels, and enjoy gamified study modules with instant feedback and rewards.
+        </p>
+      </div>
+
+      <!-- AI Chatbot -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-purple-200 text-5xl mb-4">🤖</div>
+        <h3 class="text-2xl font-bold">AI Chatbot</h3>
+        <p class="mt-3 leading-relaxed">
+          A friendly chatbot to instantly answer queries related to study material, syllabus, and other academic topics anytime, anywhere.
+        </p>
+      </div>
+
+      <!-- Doubt Session & Appointment Booking -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-pink-200 text-5xl mb-4">📅</div>
+        <h3 class="text-2xl font-bold">Doubt Session & Appointment</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can book one-on-one doubt sessions or appointments with teachers. Teachers can manage availability and ensure personalized support.
+        </p>
+      </div>
+
+      <!-- Smart Notice Board -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-orange-200 text-5xl mb-4">📢</div>
+        <h3 class="text-2xl font-bold">Smart Notice Board</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized digital notice board for official announcements, exam schedules, and results. Students get real-time notifications and never miss important info.
+        </p>
+      </div>
+
+      <!-- Resource Sharing Hub -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-emerald-200 text-5xl mb-4">📚</div>
+        <h3 class="text-2xl font-bold">Resource Sharing Hub</h3>
+        <p class="mt-3 leading-relaxed">
+          A digital hub where faculty can upload lecture notes, slides, research material, and past year papers. Students can also share peer notes for collaboration.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- FEEDBACK -->
+<section id="feedback" class="bg-slate-100">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- Left: Image -->
+    <div>
+      <img src="https://images.pexels.com/photos/5212335/pexels-photo-5212335.jpeg"
+           alt="Students giving feedback"
+           class="rounded-lg shadow-lg w-full h-auto object-cover">
+    </div>
+
+    <!-- Right: Feedback form -->
+    <div class="text-center md:text-left">
+      <h2 class="text-3xl font-bold">Feedback</h2>
+      <p class="mt-3 text-slate-600">
+        We value your suggestions. Share feedback and help us improve.
+      </p>
+
+      <form id="feedbackForm" class="mt-8 grid grid-cols-1 gap-4">
+        <input required placeholder="Your name" class="p-3 rounded border" />
+        <input required placeholder="Email or phone" class="p-3 rounded border" />
+        <textarea required placeholder="Your feedback / message" rows="5"
+                  class="p-3 rounded border"></textarea>
+        <div class="text-right">
+          <button type="submit"
+                  class="px-5 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">
+            Send Feedback
+          </button>
+        </div>
+      </form>
+
+      <p id="feedbackStatus" class="mt-4 text-sm text-green-600 hidden">
+        Thanks — your feedback is submitted (demo only).
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- TEAM -->
+<section id="team" class="relative py-20 overflow-hidden">
+  <!-- Animated Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 animate-gradient-x"></div>
+  
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6 text-center text-white">
+    <h2 class="text-4xl font-bold">Our Team</h2>
+    <p class="mt-2 text-green-100">Meet the 6 members behind Campus 360</p>
+
+    <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <!-- Card -->
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Shakib Shaikh</h3>
+        <p class="text-green-100 mt-1">Team Leader</p>
+        <p class="text-sm mt-3 text-green-200">shakibshaikhs88@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Rishi Sahu</h3>
+        <p class="text-green-100 mt-1">Backend Developer</p>
+        <p class="text-sm mt-3 text-green-200">Rishisahu8822@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritik Dhanotiya</h3>
+        <p class="text-green-100 mt-1">UI/UX Designer</p>
+        <p class="text-sm mt-3 text-green-200">ritikdhanotiya28@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Bhumi Sankhala</h3>
+        <p class="text-green-100 mt-1">Research & Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">bsankhala690@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritesh Prajapat</h3>
+        <p class="text-green-100 mt-1">Frontend Developer</p>
+        <p class="text-sm mt-3 text-green-200">prajapatritesh722@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Suhana Khan</h3>
+        <p class="text-green-100 mt-1">Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">suhanakhan4698@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CS
+  <!-- FOOTER -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-sm text-slate-500">
+      © <span id="year"></span> Campus 360. Built for Smart India Hackathon.
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Feedback demo
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackStatus = document.getElementById('feedbackStatus');
+    feedbackForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      feedbackForm.reset();
+      feedbackStatus.classList.remove('hidden');
+      setTimeout(()=> feedbackStatus.classList.add('hidden'), 3000);
+    });
+  </script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus 360 — Smart Education Tool (SIH)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html{
+        scroll-behavior: smooth;
+    }
+    section {
+      scroll-margin-top: 70px; /* nav height adjust */
+      min-height: 100vh; /* full screen slide */
+      display: flex;
+      align-items: center;
+    }
+    #home {
+      background-image: url("https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg");
+      background-size: cover;         /* full cover */
+      background-position: center;    /* center focus */
+      background-repeat: no-repeat;   /* no repeat */
+      min-height: 100vh;              /* full screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;                   /* white text for contrast */
+      position: relative;
+    }
+
+    /* Optional dark overlay for readability */
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Content layer above overlay */
+    #home .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+       @keyframes dropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#home .content {
+  animation: dropDown 1s ease-out forwards;
+}
+ @keyframes dropDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropDown {
+  animation: dropDown 1s ease-out forwards;
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 10s ease infinite;
+}
+
+/* Team Card Style */
+.team-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Pop-up Effect */
+.team-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow fixed top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo + Site name -->
+        <a href="#home" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shadow">
+            <img src="C:\Users\praja\OneDrive\Documents\compus connect.png" alt="Campus 360 Logo" height="100%" width="100%">
+          </div>
+          <div>
+            <div class="font-semibold text-lg leading-4">Campus 360</div>
+          </div>
+        </a>
+
+        <!-- nav links -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:text-indigo-600">Home</a>
+          <a href="#about" class="hover:text-indigo-600">About</a>
+          <a href="#services" class="hover:text-indigo-600">Services</a>
+          <a href="#feedback" class="hover:text-indigo-600">Feedback</a>
+          <a href="#team" class="hover:text-indigo-600">Contact</a>
+          </nav>
+
+        <!-- Login / Signup -->
+        <div class="hidden md:flex items-center gap-3">
+          <button class="px-4 py-2 rounded-md border border-indigo-600 text-indigo-600 hover:bg-indigo-50">Login</button>
+          <button class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Sign Up</button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden ml-2">
+          <button id="mobileToggle" class="p-2 rounded-md hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden px-4 pb-4">
+      <a href="#home" class="block py-2">Home</a>
+      <a href="#about" class="block py-2">About</a>
+      <a href="#services" class="block py-2">Services</a>
+      <a href="#feedback" class="block py-2">Feedback</a>
+      <a href="#team" class="hover:text-indigo-600">Contact</a>
+
+      <div class="mt-2 flex gap-2">
+        <button class="flex-1 px-3 py-2 rounded-md border border-indigo-600 text-indigo-600">Login</button>
+        <button class="flex-1 px-3 py-2 rounded-md bg-indigo-600 text-white">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  
+  <section id="home">
+    <div class="content max-w-3xl mx-auto px-6 animate-dropDown">
+  <h1 class="text-5xl font-extrabold leading-tight">Welcome to Campus 360</h1>
+  <p class="mt-4 text-lg max-w-2xl mx-auto">
+    Empowering students, parents, and faculty with <b>smart tools</b> for attendance tracking, digital learning, secure record keeping, and interactive education. A single platform to make learning efficient, transparent, and engaging.
+  </p>
+  <div class="mt-6 flex justify-center gap-3">
+    <a href="#about" class="px-5 py-3 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Learn More</a>
+    <a href="#services" class="px-5 py-3 rounded-md border border-slate-300 hover:bg-slate-100 bg-white/20">Explore Services</a>
+  </div>
+</div>
+
+  </section>
+
+
+ <!-- ABOUT -->
+<section id="about" class="relative text-white">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg" 
+         alt="Classroom teaching" 
+         class="w-full h-full object-cover">
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-5xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold">About Campus 360</h2>
+    <p class="mt-6 text-lg leading-relaxed">
+      <b>Campus 360</b> is a next-generation <b>Smart Education Platform</b> built to transform the way institutions manage academics and students interact with learning.  
+      From real-time <b>attendance monitoring</b> and <b>parent alerts</b> to a secure <b>DigiLocker</b> for marksheets and MST results,  
+      Campus 360 ensures transparency, accountability, and easy access.  
+      Students can submit applications digitally, faculty can manage syllabi, and learners can engage in fun, interactive <b>quiz & gaming tools</b> inspired by platforms like W3Schools.  
+      A built-in <b>AI Chatbot</b> answers queries instantly, making learning more personalized and engaging.
+    </p>
+  </div>
+</section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="relative text-white py-20">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/256455/pexels-photo-256455.jpeg"
+         alt="Woman reading book"
+         class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div> <!-- Dark overlay -->
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-center mb-12">Our Smart Services</h2>
+
+    <!-- Grid Layout -->
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Attendance Monitoring -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-indigo-200 text-5xl mb-4">📊</div>
+        <h3 class="text-2xl font-bold">Attendance Monitoring</h3>
+        <p class="mt-3 leading-relaxed">
+          Automatic attendance tracking system. If a student's attendance drops below 60%, parents and the registered mobile number receive instant SMS alerts.
+        </p>
+      </div>
+
+      <!-- Hackathon Management System -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-sky-200 text-5xl mb-4">🚀</div>
+        <h3 class="text-2xl font-bold">Hackathon Management System</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized hackathon portal where new hackathon announcements auto-update. Shortlisted team details appear on the dashboard, and college authorities receive real-time notifications.
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li>✔ Auto-publish hackathon updates</li>
+          <li>✔ Direct registration via Google Form</li>
+          <li>✔ Showcase shortlisted teams</li>
+          <li>✔ Notify college authorities instantly</li>
+        </ul>
+      </div>
+
+      <!-- DigiLocker for Students -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-green-200 text-5xl mb-4">📂</div>
+        <h3 class="text-2xl font-bold">Student DigiLocker</h3>
+        <p class="mt-3 leading-relaxed">
+          A secure locker where students can view MST numbers, semester marksheets, and faculties can upload university syllabi for all semesters.
+        </p>
+      </div>
+
+      <!-- Application & Medical Issues -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-rose-200 text-5xl mb-4">📩</div>
+        <h3 class="text-2xl font-bold">Application & Medical Issues</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can submit applications or medical leave requests directly to their class in-charge. Faculty can accept or decline requests in real-time.
+        </p>
+      </div>
+
+      <!-- Quiz & Gamified Learning -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-yellow-200 text-5xl mb-4">🎮</div>
+        <h3 class="text-2xl font-bold">Quiz & Gamified Learning</h3>
+        <p class="mt-3 leading-relaxed">
+          An engaging learning platform where students can practice interactive quizzes, unlock levels, and enjoy gamified study modules with instant feedback and rewards.
+        </p>
+      </div>
+
+      <!-- AI Chatbot -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-purple-200 text-5xl mb-4">🤖</div>
+        <h3 class="text-2xl font-bold">AI Chatbot</h3>
+        <p class="mt-3 leading-relaxed">
+          A friendly chatbot to instantly answer queries related to study material, syllabus, and other academic topics anytime, anywhere.
+        </p>
+      </div>
+
+      <!-- Doubt Session & Appointment Booking -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-pink-200 text-5xl mb-4">📅</div>
+        <h3 class="text-2xl font-bold">Doubt Session & Appointment</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can book one-on-one doubt sessions or appointments with teachers. Teachers can manage availability and ensure personalized support.
+        </p>
+      </div>
+
+      <!-- Smart Notice Board -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-orange-200 text-5xl mb-4">📢</div>
+        <h3 class="text-2xl font-bold">Smart Notice Board</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized digital notice board for official announcements, exam schedules, and results. Students get real-time notifications and never miss important info.
+        </p>
+      </div>
+
+      <!-- Resource Sharing Hub -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-emerald-200 text-5xl mb-4">📚</div>
+        <h3 class="text-2xl font-bold">Resource Sharing Hub</h3>
+        <p class="mt-3 leading-relaxed">
+          A digital hub where faculty can upload lecture notes, slides, research material, and past year papers. Students can also share peer notes for collaboration.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- FEEDBACK -->
+<section id="feedback" class="bg-slate-100">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- Left: Image -->
+    <div>
+      <img src="https://images.pexels.com/photos/5212335/pexels-photo-5212335.jpeg"
+           alt="Students giving feedback"
+           class="rounded-lg shadow-lg w-full h-auto object-cover">
+    </div>
+
+    <!-- Right: Feedback form -->
+    <div class="text-center md:text-left">
+      <h2 class="text-3xl font-bold">Feedback</h2>
+      <p class="mt-3 text-slate-600">
+        We value your suggestions. Share feedback and help us improve.
+      </p>
+
+      <form id="feedbackForm" class="mt-8 grid grid-cols-1 gap-4">
+        <input required placeholder="Your name" class="p-3 rounded border" />
+        <input required placeholder="Email or phone" class="p-3 rounded border" />
+        <textarea required placeholder="Your feedback / message" rows="5"
+                  class="p-3 rounded border"></textarea>
+        <div class="text-right">
+          <button type="submit"
+                  class="px-5 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">
+            Send Feedback
+          </button>
+        </div>
+      </form>
+
+      <p id="feedbackStatus" class="mt-4 text-sm text-green-600 hidden">
+        Thanks — your feedback is submitted (demo only).
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- TEAM -->
+<section id="team" class="relative py-20 overflow-hidden">
+  <!-- Animated Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 animate-gradient-x"></div>
+  
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6 text-center text-white">
+    <h2 class="text-4xl font-bold">Our Team</h2>
+    <p class="mt-2 text-green-100">Meet the 6 members behind Campus 360</p>
+
+    <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <!-- Card -->
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Shakib Shaikh</h3>
+        <p class="text-green-100 mt-1">Team Leader</p>
+        <p class="text-sm mt-3 text-green-200">shakibshaikhs88@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Rishi Sahu</h3>
+        <p class="text-green-100 mt-1">Backend Developer</p>
+        <p class="text-sm mt-3 text-green-200">Rishisahu8822@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritik Dhanotiya</h3>
+        <p class="text-green-100 mt-1">UI/UX Designer</p>
+        <p class="text-sm mt-3 text-green-200">ritikdhanotiya28@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Bhumi Sankhala</h3>
+        <p class="text-green-100 mt-1">Research & Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">bsankhala690@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritesh Prajapat</h3>
+        <p class="text-green-100 mt-1">Frontend Developer</p>
+        <p class="text-sm mt-3 text-green-200">prajapatritesh722@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Suhana Khan</h3>
+        <p class="text-green-100 mt-1">Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">suhanakhan4698@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CS
+  <!-- FOOTER -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-sm text-slate-500">
+      © <span id="year"></span> Campus 360. Built for Smart India Hackathon.
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Feedback demo
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackStatus = document.getElementById('feedbackStatus');
+    feedbackForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      feedbackForm.reset();
+      feedbackStatus.classList.remove('hidden');
+      setTimeout(()=> feedbackStatus.classList.add('hidden'), 3000);
+    });
+  </script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus 360 — Smart Education Tool (SIH)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html{
+        scroll-behavior: smooth;
+    }
+    section {
+      scroll-margin-top: 70px; /* nav height adjust */
+      min-height: 100vh; /* full screen slide */
+      display: flex;
+      align-items: center;
+    }
+    #home {
+      background-image: url("https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg");
+      background-size: cover;         /* full cover */
+      background-position: center;    /* center focus */
+      background-repeat: no-repeat;   /* no repeat */
+      min-height: 100vh;              /* full screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;                   /* white text for contrast */
+      position: relative;
+    }
+
+    /* Optional dark overlay for readability */
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Content layer above overlay */
+    #home .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+       @keyframes dropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#home .content {
+  animation: dropDown 1s ease-out forwards;
+}
+ @keyframes dropDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropDown {
+  animation: dropDown 1s ease-out forwards;
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 10s ease infinite;
+}
+
+/* Team Card Style */
+.team-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Pop-up Effect */
+.team-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow fixed top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo + Site name -->
+        <a href="#home" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shadow">
+            <img src="C:\Users\praja\OneDrive\Documents\compus connect.png" alt="Campus 360 Logo" height="100%" width="100%">
+          </div>
+          <div>
+            <div class="font-semibold text-lg leading-4">Campus 360</div>
+          </div>
+        </a>
+
+        <!-- nav links -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:text-indigo-600">Home</a>
+          <a href="#about" class="hover:text-indigo-600">About</a>
+          <a href="#services" class="hover:text-indigo-600">Services</a>
+          <a href="#feedback" class="hover:text-indigo-600">Feedback</a>
+          <a href="#team" class="hover:text-indigo-600">Contact</a>
+          </nav>
+
+        <!-- Login / Signup -->
+        <div class="hidden md:flex items-center gap-3">
+          <button class="px-4 py-2 rounded-md border border-indigo-600 text-indigo-600 hover:bg-indigo-50">Login</button>
+          <button class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Sign Up</button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden ml-2">
+          <button id="mobileToggle" class="p-2 rounded-md hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden px-4 pb-4">
+      <a href="#home" class="block py-2">Home</a>
+      <a href="#about" class="block py-2">About</a>
+      <a href="#services" class="block py-2">Services</a>
+      <a href="#feedback" class="block py-2">Feedback</a>
+      <a href="#team" class="hover:text-indigo-600">Contact</a>
+
+      <div class="mt-2 flex gap-2">
+        <button class="flex-1 px-3 py-2 rounded-md border border-indigo-600 text-indigo-600">Login</button>
+        <button class="flex-1 px-3 py-2 rounded-md bg-indigo-600 text-white">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  
+  <section id="home">
+    <div class="content max-w-3xl mx-auto px-6 animate-dropDown">
+  <h1 class="text-5xl font-extrabold leading-tight">Welcome to Campus 360</h1>
+  <p class="mt-4 text-lg max-w-2xl mx-auto">
+    Empowering students, parents, and faculty with <b>smart tools</b> for attendance tracking, digital learning, secure record keeping, and interactive education. A single platform to make learning efficient, transparent, and engaging.
+  </p>
+  <div class="mt-6 flex justify-center gap-3">
+    <a href="#about" class="px-5 py-3 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Learn More</a>
+    <a href="#services" class="px-5 py-3 rounded-md border border-slate-300 hover:bg-slate-100 bg-white/20">Explore Services</a>
+  </div>
+</div>
+
+  </section>
+
+
+ <!-- ABOUT -->
+<section id="about" class="relative text-white">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg" 
+         alt="Classroom teaching" 
+         class="w-full h-full object-cover">
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-5xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold">About Campus 360</h2>
+    <p class="mt-6 text-lg leading-relaxed">
+      <b>Campus 360</b> is a next-generation <b>Smart Education Platform</b> built to transform the way institutions manage academics and students interact with learning.  
+      From real-time <b>attendance monitoring</b> and <b>parent alerts</b> to a secure <b>DigiLocker</b> for marksheets and MST results,  
+      Campus 360 ensures transparency, accountability, and easy access.  
+      Students can submit applications digitally, faculty can manage syllabi, and learners can engage in fun, interactive <b>quiz & gaming tools</b> inspired by platforms like W3Schools.  
+      A built-in <b>AI Chatbot</b> answers queries instantly, making learning more personalized and engaging.
+    </p>
+  </div>
+</section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="relative text-white py-20">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/256455/pexels-photo-256455.jpeg"
+         alt="Woman reading book"
+         class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div> <!-- Dark overlay -->
+  </div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-center mb-12">Our Smart Services</h2>
+
+    <!-- Grid Layout -->
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Attendance Monitoring -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-indigo-200 text-5xl mb-4">📊</div>
+        <h3 class="text-2xl font-bold">Attendance Monitoring</h3>
+        <p class="mt-3 leading-relaxed">
+          Automatic attendance tracking system. If a student's attendance drops below 60%, parents and the registered mobile number receive instant SMS alerts.
+        </p>
+      </div>
+
+      <!-- Hackathon Management System -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-sky-200 text-5xl mb-4">🚀</div>
+        <h3 class="text-2xl font-bold">Hackathon Management System</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized hackathon portal where new hackathon announcements auto-update. Shortlisted team details appear on the dashboard, and college authorities receive real-time notifications.
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li>✔ Auto-publish hackathon updates</li>
+          <li>✔ Direct registration via Google Form</li>
+          <li>✔ Showcase shortlisted teams</li>
+          <li>✔ Notify college authorities instantly</li>
+        </ul>
+      </div>
+
+      <!-- DigiLocker for Students -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-green-200 text-5xl mb-4">📂</div>
+        <h3 class="text-2xl font-bold">Student DigiLocker</h3>
+        <p class="mt-3 leading-relaxed">
+          A secure locker where students can view MST numbers, semester marksheets, and faculties can upload university syllabi for all semesters.
+        </p>
+      </div>
+
+      <!-- Application & Medical Issues -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-rose-200 text-5xl mb-4">📩</div>
+        <h3 class="text-2xl font-bold">Application & Medical Issues</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can submit applications or medical leave requests directly to their class in-charge. Faculty can accept or decline requests in real-time.
+        </p>
+      </div>
+
+      <!-- Quiz & Gamified Learning -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-yellow-200 text-5xl mb-4">🎮</div>
+        <h3 class="text-2xl font-bold">Quiz & Gamified Learning</h3>
+        <p class="mt-3 leading-relaxed">
+          An engaging learning platform where students can practice interactive quizzes, unlock levels, and enjoy gamified study modules with instant feedback and rewards.
+        </p>
+      </div>
+
+      <!-- AI Chatbot -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-purple-200 text-5xl mb-4">🤖</div>
+        <h3 class="text-2xl font-bold">AI Chatbot</h3>
+        <p class="mt-3 leading-relaxed">
+          A friendly chatbot to instantly answer queries related to study material, syllabus, and other academic topics anytime, anywhere.
+        </p>
+      </div>
+
+      <!-- Doubt Session & Appointment Booking -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-pink-200 text-5xl mb-4">📅</div>
+        <h3 class="text-2xl font-bold">Doubt Session & Appointment</h3>
+        <p class="mt-3 leading-relaxed">
+          Students can book one-on-one doubt sessions or appointments with teachers. Teachers can manage availability and ensure personalized support.
+        </p>
+      </div>
+
+      <!-- Smart Notice Board -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-orange-200 text-5xl mb-4">📢</div>
+        <h3 class="text-2xl font-bold">Smart Notice Board</h3>
+        <p class="mt-3 leading-relaxed">
+          A centralized digital notice board for official announcements, exam schedules, and results. Students get real-time notifications and never miss important info.
+        </p>
+      </div>
+
+      <!-- Resource Sharing Hub -->
+      <div class="p-6 rounded-xl shadow-lg bg-white/20 backdrop-blur-sm hover:scale-105 transition transform duration-300">
+        <div class="text-emerald-200 text-5xl mb-4">📚</div>
+        <h3 class="text-2xl font-bold">Resource Sharing Hub</h3>
+        <p class="mt-3 leading-relaxed">
+          A digital hub where faculty can upload lecture notes, slides, research material, and past year papers. Students can also share peer notes for collaboration.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- FEEDBACK -->
+<section id="feedback" class="bg-slate-100">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- Left: Image -->
+    <div>
+      <img src="https://images.pexels.com/photos/5212335/pexels-photo-5212335.jpeg"
+           alt="Students giving feedback"
+           class="rounded-lg shadow-lg w-full h-auto object-cover">
+    </div>
+
+    <!-- Right: Feedback form -->
+    <div class="text-center md:text-left">
+      <h2 class="text-3xl font-bold">Feedback</h2>
+      <p class="mt-3 text-slate-600">
+        We value your suggestions. Share feedback and help us improve.
+      </p>
+
+      <form id="feedbackForm" class="mt-8 grid grid-cols-1 gap-4">
+        <input required placeholder="Your name" class="p-3 rounded border" />
+        <input required placeholder="Email or phone" class="p-3 rounded border" />
+        <textarea required placeholder="Your feedback / message" rows="5"
+                  class="p-3 rounded border"></textarea>
+        <div class="text-right">
+          <button type="submit"
+                  class="px-5 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">
+            Send Feedback
+          </button>
+        </div>
+      </form>
+
+      <p id="feedbackStatus" class="mt-4 text-sm text-green-600 hidden">
+        Thanks — your feedback is submitted (demo only).
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- TEAM -->
+<section id="team" class="relative py-20 overflow-hidden">
+  <!-- Animated Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 animate-gradient-x"></div>
+  
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6 text-center text-white">
+    <h2 class="text-4xl font-bold">Our Team</h2>
+    <p class="mt-2 text-green-100">Meet the 6 members behind Campus 360</p>
+
+    <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <!-- Card -->
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Shakib Shaikh</h3>
+        <p class="text-green-100 mt-1">Team Leader</p>
+        <p class="text-sm mt-3 text-green-200">shakibshaikhs88@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Rishi Sahu</h3>
+        <p class="text-green-100 mt-1">Backend Developer</p>
+        <p class="text-sm mt-3 text-green-200">Rishisahu8822@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritik Dhanotiya</h3>
+        <p class="text-green-100 mt-1">UI/UX Designer</p>
+        <p class="text-sm mt-3 text-green-200">ritikdhanotiya28@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Bhumi Sankhala</h3>
+        <p class="text-green-100 mt-1">Research & Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">bsankhala690@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Ritesh Prajapat</h3>
+        <p class="text-green-100 mt-1">Frontend Developer</p>
+        <p class="text-sm mt-3 text-green-200">prajapatritesh722@gmail.com</p>
+      </div>
+
+      <div class="team-card">
+        <h3 class="font-semibold text-2xl">Suhana Khan</h3>
+        <p class="text-green-100 mt-1">Presentation Lead</p>
+        <p class="text-sm mt-3 text-green-200">suhanakhan4698@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CS
+  <!-- FOOTER -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-sm text-slate-500">
+      © <span id="year"></span> Campus 360. Built for Smart India Hackathon.
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Feedback demo
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackStatus = document.getElementById('feedbackStatus');
+    feedbackForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      feedbackForm.reset();
+      feedbackStatus.classList.remove('hidden');
+      setTimeout(()=> feedbackStatus.classList.add('hidden'), 3000);
+    });
+  </script>
+</body>
+</html>

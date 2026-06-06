@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <title>Fetch</title>
+  <body>
+    Id<input type="number" name="" id="pid" /><br />
+    Name<input type="text" name="" id="name" /><br />
+    Email<input type="email" name="" id="email" /><br />
+    Address<input type="text" name="" id="add" /><br />
+    password<input type="password" name="" id="pass" /><br />
+
+    <button onclick="addpro()">Add product</button>
+    <button onclick="partialupdatepro()">partial upadate product</button>
+    <button onclick="updatepro()">Update product</button>
+    <button onclick="showbyid()">Search</button>
+    <button onclick="show()">Show all data</button>
+
+    <script>
+      async function partialupdatepro() {
+        var pid = document.getElementById("pid").value;
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+        var address = document.getElementById("add").value;
+        var password = document.getElementById("pass").value;
+        var data = {};
+
+        if(name!=''){
+            data['name']=name;
+        }
+
+        if(email!=''){
+            data['email']=email;
+        }
+
+       if(address != ''){
+    data['address'] = address;
+}
+
+if(password != ''){
+    data['password'] = password;
+}
+        var options = {
+          method: "PATCH",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(data),
+        };
+
+        var res = await fetch(`https://xolom88721.pythonanywhere.com/emps/${pid}/`,options);
+
+        if (res.status == 200) {
+          alert("product partial updated successfully");
+        }
+      }
+
+      async function updatepro() {
+        var pid = document.getElementById("pid").value;
+
+        var data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          address: document.getElementById("add").value,
+          password: document.getElementById("pass").value,
+        };
+
+        var options = {
+          method: "PUT",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(data),
+        };
+
+        var res = await fetch(`https://xolom88721.pythonanywhere.com/emps/${pid}/`,option);
+
+        if (res.status == 200) {
+          alert("product updated successfully");
+        }
+      }
+
+      async function addpro() {
+        var data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          address: document.getElementById("add").value,
+          password: document.getElementById("pass").value,
+        };
+
+        var options = {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(data),
+        };
+
+        var res = await fetch(`https://xolom88721.pythonanywhere.com/emps/`,
+          options
+        );
+
+        if (res.status == 201) {
+          alert("product added successfully");
+        }
+      }
+
+      async function show() {
+        try {
+          var res = await fetch(`https://xolom88721.pythonanywhere.com/emps/`
+          );
+
+          if (res.status == 200) {
+            var data = await res.json();
+            console.table(data);
+          } else {
+            console.log("unable to fetch data");
+          }
+        } catch (e) {
+          console.log("something went wrong");
+        }
+      }
+
+      async function showbyid() {
+        var pid = document.getElementById("pid").value;
+
+        try {
+          var res = await fetch(`https://xolom88721.pythonanywhere.com/emps/${pid}/`);
+
+          if (res.status == 200) {
+            var data = await res.json();
+            console.table([data]);
+          } else {
+            console.log("unable to fetch data");
+          }
+        } catch (e) {
+          console.log("something went wrong");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import "bootstrap/dist/css/bootstrap.min.css";
+import Spline from "@splinetool/react-spline";
+
+const App = () => {
+  const [data, setData] = useState(null);
+  const [city, setCity] = useState("Ujjain");
+  const [search, setSearch] = useState("");
+
+  const fetchWeather = async (cityName) => {
+    try {
+      let res = await axios.get(
+        `https://api.weatherapi.com/v1/current.json?key=3acf36feb44d493898d91944250307&q=${cityName}&aqi=yes`
+      );
+      setData(res.data);
+    } catch (err) {
+      console.error("Error fetching weather:", err);
+      setData(null);
+    }
+  };
+
+  useEffect(() => {
+    fetchWeather(city);
+  }, [city]);
+
+  return (
+    <div style={{ position: "relative", width: "100vw", height: "100vh" }}>
+      <Spline
+        scene="https://prod.spline.design/z8r5X3qbCpjl9oKs/scene.splinecode"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -1,
+        }}
+      />
+
+    <div
+  className="container py-4"
+  style={{
+    color: "white",
+    position: "relative",
+    zIndex: 1,
+  }}
+>
+
+        <h1 className="text-center mb-4" style={{ color: "black" }}>🌤️ Weather App</h1>
+
+        <div className="row mb-4">
+          <div className="col-md-8 mx-auto d-flex">
+            <input
+              type="text"
+              className="form-control me-2"
+              placeholder="Enter city..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <button
+              className="btn btn-primary"
+              onClick={() => setCity(search || "Ujjain")}
+            >
+              Search
+            </button>
+          </div>
+        </div>
+
+        {data ? (
+          <div className="row justify-content-center">
+            <div className="col-md-6">
+              <div className="card shadow-lg border-0 rounded-3 bg-dark bg-opacity-50 text-white">
+                <div className="card-body text-center">
+                  <h2 className="card-title mb-3">
+                    {data.location.name}, {data.location.region}
+                  </h2>
+                  <h5 className="text-muted mb-4">{data.location.country}</h5>
+
+                  <img
+                    src={data.current.condition.icon}
+                    alt="Weather icon"
+                    className="mb-3"
+                  />
+                  <h3>{data.current.temp_c}°C</h3>
+                  <p className="lead">{data.current.condition.text}</p>
+
+                  <div className="d-flex justify-content-around mt-4">
+                    <div>
+                      <h6>💨 Wind</h6>
+                      <p>{data.current.wind_kph} kph</p>
+                    </div>
+                    <div>
+                      <h6>💧 Humidity</h6>
+                      <p>{data.current.humidity}%</p>
+                    </div>
+                    <div>
+                      <h6>🌡️ Feels Like</h6>
+                      <p>{data.current.feelslike_c}°C</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <p className="text-center text-danger">No weather data available</p>
+        )}
+      </div>
+    </div>
+  );
+};
+export default App;
